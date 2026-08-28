@@ -1,0 +1,5 @@
+allowBuilds:
+  # Wrangler necesita estos binarios oficiales para empaquetar y ejecutar el
+  # Worker localmente. Se autorizan de forma explícita y reproducible.
+  esbuild: true
+  workerd: true

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entorno institucional de Habilidades Digitales del Instituto Miguel de Cervantes.">
+  <title>HD Workspace · Instituto Miguel de Cervantes</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/activities.css">
+  <link rel="stylesheet" href="css/student.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!--
+    La pantalla de acceso aparece mientras el Worker comprueba la sesión.
+    Nunca solicitamos ni recibimos la contraseña institucional del alumno.
+    La clave de HD Workspace es independiente y la entrega el profesor.
+  -->
+  <main id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <section class="login-card">
+      <img class="login-card__logo" src="assets/branding/instituto-miguel-cervantes.png"
+           alt="Instituto Miguel de Cervantes, Semper Maior">
+      <div class="login-card__content">
+        <p class="eyebrow">Acceso institucional</p>
+        <h1 id="login-title">Bienvenido a HD Workspace</h1>
+        <p>
+          Escribe tu correo institucional y la clave de HD Workspace que te
+          entregó el profesor. Nunca escribas aquí tu contraseña de Google.
+        </p>
+        <form id="student-login-form" class="student-login-form" autocomplete="on">
+          <label for="student-email">Correo institucional</label>
+          <input id="student-email" name="email" type="email" autocomplete="username"
+                 inputmode="email" required maxlength="180"
+                 placeholder="nombre.apellido@institutomigueldecervantes.com.mx">
+          <label for="student-access-key">Clave de HD Workspace</label>
+          <input id="student-access-key" name="accessKey" type="password" autocomplete="current-password"
+                 required minlength="20" maxlength="40" spellcheck="false" autocapitalize="characters"
+                 placeholder="HD1-XXXXX-XXXXX-XXXXX-XXXXX">
+          <div id="turnstile-widget" class="turnstile-widget" aria-label="Comprobación de seguridad"></div>
+          <button class="button button--primary" type="submit">Entrar como alumno</button>
+        </form>
+        <div class="teacher-login">
+          <p>¿Eres el profesor responsable?</p>
+          <a id="teacher-login-link" class="button button--secondary" href="/api/auth/teacher/start" hidden>Acceder al dashboard</a>
+        </div>
+        <div id="dev-login" class="dev-login" hidden>
+          <p><strong>Acceso local de prueba</strong></p>
+          <div class="dev-login__actions">
+            <button class="button button--secondary" type="button" data-dev-login="student" data-group="HD1">Alumno HD1</button>
+            <button class="button button--secondary" type="button" data-dev-login="student" data-group="HD2">Alumno HD2</button>
+            <button class="button button--secondary" type="button" data-dev-login="student" data-group="HD3">Alumno HD3</button>
+            <button class="button button--primary" type="button" data-dev-login="teacher">Profesor</button>
+          </div>
+        </div>
+        <p id="login-status" class="login-status" role="status" aria-live="polite">Comprobando acceso…</p>
+        <p class="login-legal"><a href="privacidad.html">Aviso de privacidad del piloto</a> · <a href="terminos.html">Condiciones de uso</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="application" class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="HD Workspace, ir al inicio">
+        <span class="brand__mark" aria-hidden="true">HD</span>
+        <span>
+          <strong>Workspace</strong>
+          <small>Instituto Miguel de Cervantes</small>
+        </span>
+      </a>
+
+      <nav class="main-nav">
+        <a class="nav-link" href="#inicio" data-route="inicio"><span aria-hidden="true">⌂</span><span>Inicio</span></a>
+        <a class="nav-link" href="#proyectos" data-route="proyectos"><span aria-hidden="true">▦</span><span>Actividades</span></a>
+        <a class="nav-link" href="#progreso" data-route="progreso"><span aria-hidden="true">◔</span><span>Progreso</span></a>
+        <a class="nav-link" href="#final" data-route="final"><span aria-hidden="true">✓</span><span>Final</span></a>
+        <a class="nav-link" href="#ayuda" data-route="ayuda"><span aria-hidden="true">?</span><span>Ayuda</span></a>
+        <a class="nav-link" href="#autoria" data-route="autoria"><span aria-hidden="true">◇</span><span>Autoría</span></a>
+        <a class="nav-link nav-link--teacher" href="#docente" data-route="docente" hidden><span aria-hidden="true">▤</span><span>Dashboard</span></a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <p>Versión piloto</p>
+        <small>El progreso oficial se guarda de forma segura en HD Workspace.</small>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Habilidades Digitales</p>
+          <h1 id="view-title">Inicio</h1>
+        </div>
+
+        <div class="topbar__actions">
+          <div class="user-chip" aria-label="Cuenta actual">
+            <span class="user-chip__avatar" aria-hidden="true" id="user-initials">HD</span>
+            <span><strong id="user-name">Usuario</strong><small id="user-group">Cuenta institucional</small></span>
+          </div>
+          <button id="theme-button" class="icon-button" type="button" aria-label="Activar tema oscuro" title="Cambiar tema"><span aria-hidden="true">☾</span></button>
+          <button id="logout-button" class="icon-button" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"><span aria-hidden="true">↪</span></button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/grades.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/prerequisites/hd1.js"></script>
+  <script src="data/prerequisites/hd2.js"></script>
+  <script src="data/prerequisites/hd3.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/activities/multiple-choice.js"></script>
+  <script src="js/activities/sorting.js"></script>
+  <script src="js/activities/classification.js"></script>
+  <script src="js/activities/simulation.js"></script>
+  <script src="js/core/activity-engine.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/ui/notifications.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

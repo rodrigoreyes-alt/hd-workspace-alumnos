@@ -1,0 +1,40 @@
+{
+  // Este nombre debe coincidir con el proyecto que se creará en Cloudflare.
+  "name": "hd-workspace-alumnos",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-08-28",
+
+  // Los archivos visuales se publican junto con el Worker, pero no contienen
+  // claves de respuesta ni información privada de estudiantes.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Todo archivo pasa por el Worker para recibir CSP y demás cabeceras.
+    "run_worker_first": true
+  },
+
+  "vars": {
+    "ENVIRONMENT": "pilot",
+    "INSTITUTION_NAME": "Instituto Miguel de Cervantes",
+    "INSTITUTION_DOMAIN": "institutomigueldecervantes.com.mx",
+    "TEACHER_EMAILS": "rodrigo.reyes@institutomigueldecervantes.com.mx",
+    // Datos públicos que entrega Cloudflare al crear Turnstile y Access.
+    // TURNSTILE_SECRET se guarda aparte con `wrangler secret put`.
+    "TURNSTILE_SITE_KEY": "REEMPLAZAR_CON_SITE_KEY",
+    "ACCESS_TEAM_DOMAIN": "reemplazar.cloudflareaccess.com",
+    "ACCESS_AUD": "REEMPLAZAR_CON_AUD_DE_ACCESS",
+    // Solo funciona en localhost, aunque accidentalmente permaneciera en true.
+    "DEV_AUTH_ENABLED": "true"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hd-workspace-pilot",
+      // UUID sintácticamente válido para desarrollo local. Antes de publicar se
+      // reemplaza por el identificador que entregue Cloudflare al crear D1.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
